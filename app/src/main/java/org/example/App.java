@@ -3,12 +3,34 @@
  */
 package org.example;
 
+import java.util.List;
+//driver program does one string list, one interger list and one trying to merge the two to make sure error handling works. 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+
+        System.out.println("Number merge");
+        List<Integer> nums1 = List.of(1, 3, 5, 7);
+        List<Integer> nums2 = List.of(2, 4, 6, 8);
+        List<Integer> mergedNumbers = Zip.zip(nums1, nums2);
+        System.out.println(mergedNumbers); 
+         System.out.println("-------------------------");
+        // Output: [1, 2, 3, 4, 5, 6, 7, 8]
+
+        System.out.println("String Merge");
+        List<String> colors1 = List.of("Red", "Green", "Blue");
+        List<String> colors2 = List.of("White", "Black", "Orange", "Pink", "Fuschia");
+        List<String> mergedWords = Zip.zip(colors1, colors2);
+        System.out.println(mergedWords); 
+        System.out.println("-------------------------");
+        // Output: [Red, White, Green, Black, Blue, Orange, Pink, Fuschia]
+
+        // Example using mismatched raw lists (triggers graceful handling)
+        System.out.println("Error Handling Test");
+        List rawA = List.of(1, 2, 3);
+        List rawB = List.of("A", "B", "C");
+        List mergedRaw = Zip.zip(rawA, rawB);
+        System.out.println(mergedRaw); 
+        System.out.println("-------------------------");
+        // Output: [] (empty list, error printed)
     }
 }

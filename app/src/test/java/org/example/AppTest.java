@@ -3,12 +3,14 @@
  */
 package org.example;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
-class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+public class AppTest {
+
+    @Test
+    void testAppRuns() {
+        //nothing to test it a driver program
+        assertTrue(true, "Placeholder test to ensure test class runs.");
     }
 }
